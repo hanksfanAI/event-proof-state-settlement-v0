@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Automatic Contribution Policy</title>
+    <style>
+      :root {
+        --bg: #f7f2ea;
+        --paper: #fffdf8;
+        --text: #141414;
+        --muted: rgba(20, 20, 20, 0.62);
+        --border: rgba(20, 20, 20, 0.14);
+        --green: #0f3d2e;
+        --green2: #1b5a45;
+        --red: #b4232e;
+        --shadow: 0 10px 30px rgba(15, 61, 46, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: radial-gradient(1000px 700px at 12% 5%, rgba(27, 90, 69, 0.12), transparent 60%),
+          radial-gradient(900px 650px at 92% 12%, rgba(180, 35, 46, 0.08), transparent 55%), var(--bg);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 46px 16px 64px;
+      }
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+      .header {
+        border-radius: 18px;
+        padding: 22px 18px;
+        background: linear-gradient(135deg, rgba(15, 61, 46, 0.92), rgba(27, 90, 69, 0.84));
+        color: #fff;
+        box-shadow: 0 14px 40px rgba(15, 61, 46, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: 0.2px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .sub {
+        margin: 8px 0 0 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      h2 {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+        letter-spacing: 0.2px;
+        color: rgba(20, 20, 20, 0.82);
+      }
+      ul {
+        margin: 0;
+        padding-left: 18px;
+        line-height: 1.75;
+      }
+      li {
+        margin: 6px 0;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: rgba(20, 20, 20, 0.82);
+        margin-bottom: 8px;
+        font-weight: 650;
+      }
+      input {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(20, 20, 20, 0.16);
+        background: #fff;
+        padding: 12px 12px;
+        font-size: 14px;
+        outline: none;
+      }
+      input:focus {
+        border-color: rgba(27, 90, 69, 0.45);
+        box-shadow: 0 0 0 4px rgba(27, 90, 69, 0.12);
+      }
+      button {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(20, 20, 20, 0.16);
+        background: #fff;
+        color: var(--text);
+        padding: 12px 14px;
+        font-size: 14px;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      button.primary {
+        background: linear-gradient(180deg, rgba(180, 35, 46, 0.96), rgba(153, 23, 34, 0.96));
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .status {
+        display: grid;
+        gap: 10px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(20, 20, 20, 0.12);
+        background: rgba(15, 61, 46, 0.04);
+      }
+      .k {
+        color: rgba(20, 20, 20, 0.68);
+        font-size: 12px;
+      }
+      .v {
+        font-weight: 750;
+        font-size: 13px;
+      }
+      .note {
+        margin-top: 12px;
+        color: rgba(20, 20, 20, 0.62);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .error {
+        margin-top: 12px;
+        color: var(--red);
+        font-size: 12.8px;
+        white-space: pre-wrap;
+      }
+      .icon {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+      }
+      .icon svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+      }
+      @media (max-width: 520px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <h1>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.2c.6 0 1 .4 1 1v2.2l1.9-1.1c.5-.3 1.1-.1 1.4.4.3.5.1 1.1-.4 1.4L15 7.2l2.2.6c.5.1.8.6.7 1.2-.1.5-.6.8-1.2.7L14.5 9l.6 2.2c.1.5-.2 1-.7 1.2-.5.1-1-.2-1.2-.7L12 9.5l-1.2 2.2c-.2.5-.8.8-1.3.6-.5-.2-.8-.8-.6-1.3l.6-2.2-2.2.6c-.5.1-1-.2-1.2-.7-.1-.5.2-1 .7-1.2L9 7.2 7.1 6.1c-.5-.3-.7-.9-.4-1.4.3-.5.9-.7 1.4-.4L11 5.4V3.2c0-.6.4-1 1-1Z"
+                fill="rgba(255,255,255,0.92)"
+              />
+              <path
+                d="M18 14.5c.6 0 1 .4 1 1v1.2c0 .6-.4 1-1 1h-1.2c-.6 0-1-.4-1-1v-1.2c0-.6.4-1 1-1H18Z"
+                fill="rgba(255,255,255,0.76)"
+              />
+            </svg>
+          </span>
+          Automatic Contribution Policy
+        </h1>
+        <p class="sub">For sustaining the Trustless Agents Intensive CoLearning program</p>
+      </div>
+
+      <div class="card" style="margin-top: 12px">
+        <h2>Contribution Policy</h2>
+        <ul>
+          <li>Free to join. No cost barrier.</li>
+          <li>Sustainability via small automatic contributions tied to active participation status.</li>
+          <li>You can exit anytime; contributions stop after exit.</li>
+          <li>Example cap: 14 days × 0.1 = 1.4 USDC maximum.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top: 12px">
+        <h2>Authorization</h2>
+        <div id="error" class="error"></div>
+        <div id="actions"></div>
+        <div id="authorized" style="display: none">
+          <div class="card" style="margin-top: 12px; box-shadow: none; border-color: rgba(20,20,20,0.12); background: rgba(255,255,255,0.92)">
+            <h2 style="margin-bottom: 10px">Automatic Contribution Status</h2>
+            <div class="status">
+              <div class="row">
+                <div class="k">Participation</div>
+                <div class="v">Active</div>
+              </div>
+              <div class="row">
+                <div class="k">Daily contribution</div>
+                <div class="v">0.1 USDC</div>
+              </div>
+              <div class="row">
+                <div class="k">Maximum cap</div>
+                <div class="v">1.4 USDC</div>
+              </div>
+            </div>
+            <p class="note">Contributions are recorded automatically while participation remains active.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const LS_WALLET = "demo_wallet_connected";
+      const LS_ADDR = "demo_wallet_address";
+      const LS_AUTH = "demo_auto_contrib_authorized";
+
+      const actionsEl = document.getElementById("actions");
+      const authorizedEl = document.getElementById("authorized");
+      const errorEl = document.getElementById("error");
+
+      function getState() {
+        const walletConnected = localStorage.getItem(LS_WALLET) === "1";
+        const authorized = localStorage.getItem(LS_AUTH) === "1";
+        const address = localStorage.getItem(LS_ADDR) || "";
+        return { walletConnected, authorized, address };
+      }
+
+      function setState(partial) {
+        const current = getState();
+        const next = { ...current, ...partial };
+        localStorage.setItem(LS_WALLET, next.walletConnected ? "1" : "0");
+        localStorage.setItem(LS_AUTH, next.authorized ? "1" : "0");
+        if (next.address) localStorage.setItem(LS_ADDR, next.address);
+        render();
+      }
+
+      function randomHex(bytes) {
+        const buf = new Uint8Array(bytes);
+        crypto.getRandomValues(buf);
+        return Array.from(buf)
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      async function connectWallet() {
+        errorEl.textContent = "";
+        if (!window.ethereum || !window.ethereum.request) {
+          errorEl.textContent = "Wallet not detected.";
+          return;
+        }
+        try {
+          if (window.ethereum.request) {
+            try {
+              await window.ethereum.request({
+                method: "wallet_requestPermissions",
+                params: [{ eth_accounts: {} }],
+              });
+            } catch (err) {
+              // wallet_requestPermissions is optional; fallback to eth_requestAccounts
+            }
+          }
+          const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+          const address = (accounts && accounts[0]) || "";
+          if (!address) {
+            throw new Error("No wallet account available.");
+          }
+          setState({ walletConnected: true, address });
+        } catch (err) {
+          errorEl.textContent = err && err.message ? err.message : "Failed to connect wallet.";
+        }
+      }
+
+      function base64EncodeJson(obj) {
+        const json = JSON.stringify(obj);
+        return btoa(unescape(encodeURIComponent(json)));
+      }
+
+      function base64DecodeJson(b64) {
+        const json = decodeURIComponent(escape(atob(b64)));
+        return JSON.parse(json);
+      }
+
+      async function signPersonalMessage(address, message) {
+        if (!window.ethereum || !window.ethereum.request) {
+          throw new Error("Wallet not detected.");
+        }
+        return await window.ethereum.request({
+          method: "personal_sign",
+          params: [message, address],
+        });
+      }
+
+      async function getActiveAccount() {
+        if (!window.ethereum || !window.ethereum.request) {
+          throw new Error("Wallet not detected.");
+        }
+        const accounts = await window.ethereum.request({ method: "eth_accounts" });
+        return (accounts && accounts[0]) || "";
+      }
+
+      function pad32(hex) {
+        return hex.replace(/^0x/, "").padStart(64, "0");
+      }
+
+      function encodeErc20Transfer(to, amountAtomic) {
+        const selector = "a9059cbb";
+        const toPadded = pad32(String(to || "").toLowerCase());
+        const amountHex = "0x" + BigInt(amountAtomic).toString(16);
+        const amountPadded = pad32(amountHex);
+        return "0x" + selector + toPadded + amountPadded;
+      }
+
+      async function runContributionFlow(address) {
+        const current = await getActiveAccount();
+        const activeAddress = current || address;
+        if (!activeAddress) {
+          throw new Error("No wallet account available.");
+        }
+        const first = await fetch("/contribution-proof", { method: "GET" });
+        if (first.status !== 402) {
+          if (first.ok) return;
+          throw new Error(`Unexpected status ${first.status} from contribution resource.`);
+        }
+
+        const header = first.headers.get("PAYMENT-REQUIRED") || first.headers.get("payment-required");
+        if (!header) {
+          throw new Error("Missing PAYMENT-REQUIRED header.");
+        }
+
+        const paymentRequired = base64DecodeJson(header);
+        const accepts = Array.isArray(paymentRequired.accepts) ? paymentRequired.accepts : [];
+        const requirement = accepts.find((item) => String(item.network || "").startsWith("eip155:"));
+        if (!requirement) {
+          throw new Error("No EVM payment requirement found.");
+        }
+
+        const chainId = 8453;
+        try {
+          const currentChain = await window.ethereum.request({ method: "eth_chainId" });
+          const want = "0x2105";
+          if (currentChain && currentChain.toLowerCase() !== want.toLowerCase()) {
+            await window.ethereum.request({
+              method: "wallet_switchEthereumChain",
+              params: [{ chainId: want }],
+            });
+          }
+        } catch (err) {
+          // If chain switch fails, MetaMask will surface the error to the user.
+        }
+
+        const calldata = encodeErc20Transfer(requirement.payTo, requirement.amount);
+        const txHash = await window.ethereum.request({
+          method: "eth_sendTransaction",
+          params: [
+            {
+              from: activeAddress,
+              to: requirement.asset,
+              data: calldata,
+              value: "0x0",
+            },
+          ],
+        });
+
+        const second = await fetch("/contribution-proof", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ txHash }),
+        });
+
+        if (!second.ok) {
+          let detail = "";
+          try {
+            detail = await second.text();
+          } catch (err) {
+            detail = "";
+          }
+          const tail = detail ? ` ${detail}` : "";
+          throw new Error(`Contribution verification failed (${second.status}).${tail}`);
+        }
+      }
+
+      async function enableAutoContrib() {
+        errorEl.textContent = "";
+        const s = getState();
+        const username = String(document.getElementById("gh").value || "").trim();
+        if (!username) {
+          errorEl.textContent = "Please enter a GitHub username.";
+          return;
+        }
+
+        try {
+          const activeAddress = await getActiveAccount();
+          if (!activeAddress) {
+            throw new Error("No wallet account available.");
+          }
+          if (activeAddress !== s.address) {
+            setState({ walletConnected: true, address: activeAddress });
+          }
+          const message = `I link GitHub:${username} to wallet:${activeAddress} for Trustless Agents CoLearning`;
+          const sig = await signPersonalMessage(activeAddress, message);
+
+          const resp = await fetch("/authorize", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              github_username: username,
+              wallet_address: activeAddress,
+              message,
+              signature: sig,
+            }),
+          });
+
+          if (!resp.ok) {
+            const text = await resp.text();
+            errorEl.textContent = text || "Authorization failed.";
+            return;
+          }
+
+          await runContributionFlow(activeAddress);
+          setState({ authorized: true });
+        } catch (err) {
+          errorEl.textContent = err && err.message ? err.message : "Authorization failed.";
+        }
+      }
+
+      async function syncWalletState() {
+        if (!window.ethereum || !window.ethereum.request) {
+          setState({ walletConnected: false, authorized: false, address: "" });
+          return;
+        }
+        try {
+          const accounts = await window.ethereum.request({ method: "eth_accounts" });
+          const address = (accounts && accounts[0]) || "";
+          if (!address) {
+            setState({ walletConnected: false, authorized: false, address: "" });
+          } else {
+            setState({ walletConnected: true, address });
+          }
+        } catch (err) {
+          setState({ walletConnected: false, authorized: false, address: "" });
+        }
+      }
+
+      function render() {
+        const s = getState();
+        actionsEl.innerHTML = "";
+        authorizedEl.style.display = "none";
+        errorEl.textContent = "";
+
+        if (!s.walletConnected) {
+          const btn = document.createElement("button");
+          btn.className = "primary";
+          btn.textContent = "Connect Wallet";
+          btn.addEventListener("click", () => connectWallet());
+          actionsEl.appendChild(btn);
+          return;
+        }
+
+        if (!s.authorized) {
+          const label = document.createElement("label");
+          label.setAttribute("for", "gh");
+          label.textContent = "GitHub username (used to match your participation status)";
+
+          const input = document.createElement("input");
+          input.id = "gh";
+          input.autocomplete = "off";
+          input.spellcheck = false;
+
+          const btn = document.createElement("button");
+          btn.className = "primary";
+          btn.style.marginTop = "12px";
+          btn.textContent = "Enable automatic contributions";
+          btn.addEventListener("click", () => enableAutoContrib());
+
+          actionsEl.appendChild(label);
+          actionsEl.appendChild(input);
+          actionsEl.appendChild(btn);
+          return;
+        }
+
+        authorizedEl.style.display = "block";
+      }
+
+      syncWalletState().catch(() => {
+        render();
+      });
+    </script>
+  </body>
+</html>
+
